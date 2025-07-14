@@ -1,0 +1,33 @@
+---
+version: '3'
+
+services:
+  overseerr:
+    networks:
+      - mynetwork  
+    image: sctx/overseerr:latest
+    container_name: overseerr
+    # Try using VPN network if available
+    # network_mode: "container:vpn"
+    dns:
+      - 1.1.1.1
+      - 1.0.0.1
+    environment:
+      - LOG_LEVEL=debug
+      - TZ=Asia/Calcutta
+      - HTTP_PROXY=http://privoxy:8118
+      - HTTPS_PROXY=http://privoxy:8118
+      - NO_PROXY=localhost,127.0.0.1,plex,radarr,sonarr
+      - NODE_OPTIONS=--max-http-header-size=32768
+    ports:
+      - 5055:5055
+    volumes:
+      - overseer-conf:/app/config
+    restart: unless-stopped
+
+volumes:
+  overseer-conf:  
+
+networks:
+  mynetwork:
+    external: true

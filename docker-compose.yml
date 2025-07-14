@@ -172,44 +172,44 @@ services:
       - 3000:3000
     restart: unless-stopped
 
-  jellyseerr:
-    profiles: ["vpn", "no-vpn"]
-    image: fallenbagel/jellyseerr:2.5.2
-    container_name: jellyseerr
-    networks:
-      - mynetwork
-    environment:
-      - PUID=1000
-      - PGID=1000
-      - TZ=UTC
-    volumes:
-      - jellyseerr-config:/app/config
-    ports:
-      - 5055:5055
-    restart: unless-stopped
+  # jellyseerr:
+  #   profiles: ["vpn", "no-vpn"]
+  #   image: fallenbagel/jellyseerr:2.5.2
+  #   container_name: jellyseerr
+  #   networks:
+  #     - mynetwork
+  #   environment:
+  #     - PUID=1000
+  #     - PGID=1000
+  #     - TZ=UTC
+  #   volumes:
+  #     - jellyseerr-config:/app/config
+  #   ports:
+  #     - 5055:5055
+  #   restart: unless-stopped
 
-  jellyfin:
-    profiles: ["vpn", "no-vpn"]
-    image: linuxserver/jellyfin:10.10.7
-    container_name: jellyfin
-    networks:
-      - mynetwork
-    environment:
-      - PUID=1000
-      - PGID=1000
-      - TZ=UTC
-    volumes:
-      - jellyfin-config:/config
-      - torrent-downloads:/data
-  # devices:
-   #  - /dev/videoN:/dev/videoN # Mount GPU device 
-    ports:
-      - 8096:8096
-      - 7359:7359/udp
-      - 8920:8920
-    restart: unless-stopped
-  
-  
+  # jellyfin:
+  #   profiles: ["vpn", "no-vpn"]
+  #   image: linuxserver/jellyfin:10.10.7
+  #   container_name: jellyfin
+  #   networks:
+  #     - mynetwork
+  #   environment:
+  #     - PUID=1000
+  #     - PGID=1000
+  #     - TZ=UTC
+  #     - JELLYFIN_PublishedServerUrl=http://vm2:8096
+  #   volumes:
+  #     - jellyfin-config:/config
+  #     - torrent-downloads:/data
+  # # devices:
+  #  #  - /dev/videoN:/dev/videoN # Mount GPU device 
+  #   ports:
+  #     - 8096:8096
+  #     - 7359:7359/udp
+  #     - 8920:8920
+  #   restart: unless-stopped
+
   # Doc: https://github.com/navilg/cleanmyarr
   # cleanmyarr:
   #   profiles: ["vpn", "no-vpn"]
@@ -243,12 +243,17 @@ services:
 
 volumes:
   torrent-downloads:
+    driver: local
+    driver_opts:
+      type: none
+      o: bind
+      device: /srv/share
   radarr-config:
   sonarr-config:
   prowlarr-config:
-  jellyfin-config:
+  # jellyfin-config:
   qbittorrent-config:
-  jellyseerr-config:
+  # jellyseerr-config:
   recommendarr-data:
   # cleanmyarr-config:
 

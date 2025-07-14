@@ -1,0 +1,18 @@
+services:
+  plex:
+    container_name: plex
+    image: plexinc/pms-docker
+    restart: unless-stopped
+    environment:
+      - TZ=Asia/Calcutta
+      - PLEX_CLAIM=claim-szoTy97UPMSJYV7BUrsr # use https://www.plex.tv/claim and sign it through krishnasonyx95g@gmail.com
+      - PLEX_UID=1000
+      - PLEX_GID=1000
+    network_mode: host
+    volumes:
+      - plex-data:/config
+      - /tmp/plex-transcode-temp:/transcode
+      - /srv/share:/data
+
+volumes:
+  plex-data:

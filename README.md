@@ -349,4 +349,4 @@ location / {
 > Neither the author nor the developers of the code in this repository **condone or encourage** downloading, sharing, seeding, or peering of **copyrighted material**.  
 > Such activities are **illegal** under international laws.  
 >
-> This project is intended for **educational purposes only**.  
+> This project is intended for **educational purposes only**.

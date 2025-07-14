@@ -1,0 +1,19 @@
+version: "3.9"
+name: samba-share
+
+services:
+  samba:
+    container_name: samba-server
+    build:
+      context: .
+      dockerfile: Dockerfile
+    # Use host networking for better network discovery
+    network_mode: host
+    volumes:
+      - /srv/share:/srv  # Mount the host /srv directory
+    environment:
+      - TZ=UTC
+    restart: unless-stopped
+
+# Note: When using network_mode: host, the networks section is not needed
+# The container will use the host's network directly for better discovery

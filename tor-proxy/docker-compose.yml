@@ -1,0 +1,29 @@
+---
+version: '3'
+
+services:
+  tor-proxy:
+    image: peterdavehello/tor-socks-proxy:latest
+    container_name: tor-proxy
+    networks:
+      - mynetwork
+    ports:
+      - "9150:9150"  # SOCKS5 proxy port
+    restart: unless-stopped
+
+  privoxy:
+    image: vimagick/privoxy:latest
+    container_name: privoxy
+    networks:
+      - mynetwork
+    ports:
+      - "8118:8118"  # HTTP proxy port
+    restart: unless-stopped
+    depends_on:
+      - tor-proxy
+    volumes:
+      - ./privoxy.conf:/etc/privoxy/config:ro
+
+networks:
+  mynetwork:
+    external: true
