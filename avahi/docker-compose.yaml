@@ -1,0 +1,17 @@
+version: '3.8'
+
+services:
+  avahi:
+    image: ydkn/avahi:latest
+    container_name: avahi-mdns
+    restart: always
+    network_mode: host
+    volumes:
+      - avahi-services:/etc/avahi/services
+      - /var/run/dbus:/var/run/dbus
+    cap_add:
+      - NET_ADMIN
+      - NET_RAW
+
+volumes:
+  avahi-services:

@@ -5,7 +5,8 @@ services:
   overseerr:
     networks:
       - mynetwork  
-    image: sctx/overseerr:latest
+    # image: sctx/overseerr:latest
+    image: pokekrishna/overseerr:latest
     container_name: overseerr
     # Try using VPN network if available
     # network_mode: "container:vpn"
@@ -15,18 +16,50 @@ services:
     environment:
       - LOG_LEVEL=debug
       - TZ=Asia/Calcutta
-      - HTTP_PROXY=http://privoxy:8118
-      - HTTPS_PROXY=http://privoxy:8118
-      - NO_PROXY=localhost,127.0.0.1,plex,radarr,sonarr
-      - NODE_OPTIONS=--max-http-header-size=32768
+      - HTTP_PROXY=http://cloudflare-warp:1080
+      - HTTPS_PROXY=http://cloudflare-warp:1080
+      - NO_PROXY=localhost,127.0.0.1,app.plex.tv,api.github.com,plex,plex.tv,radarr,sonarr,172.20.0.0/16
+      - NODE_TLS_REJECT_UNAUTHORIZED=0
     ports:
       - 5055:5055
     volumes:
       - overseer-conf:/app/config
     restart: unless-stopped
 
+  cloudflare-warp:
+    image: caomingjun/warp
+    restart: always
+    # add removed rule back (https://github.com/opencontainers/runc/pull/3468)
+    device_cgroup_rules:
+      - 'c 10:200 rwm'
+    ports:
+      - "1080:1080"
+    environment:
+      - WARP_SLEEP=10
+      # - WARP_LICENSE_KEY= # optional
+      # - WARP_ENABLE_NAT=1 # enable nat
+    cap_add:
+      # Docker already have them, these are for podman users
+      - MKNOD
+      - AUDIT_WRITE
+      # additional required cap for warp, both for podman and docker
+      - NET_ADMIN
+    sysctls:
+      - net.ipv6.conf.all.disable_ipv6=0
+      - net.ipv4.conf.all.src_valid_mark=1
+      # uncomment for nat
+      # - net.ipv4.ip_forward=1
+      # - net.ipv6.conf.all.forwarding=1
+      # - net.ipv6.conf.all.accept_ra=2
+    volumes:
+      - warp-config:/var/lib/cloudflare-warp
+    container_name: cloudflare-warp
+    networks:
+      - mynetwork
+
 volumes:
   overseer-conf:  
+  warp-config:
 
 networks:
   mynetwork:

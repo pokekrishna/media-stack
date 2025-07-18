@@ -1,0 +1,14 @@
+version: '3.8'
+
+services:
+  managarr:
+    build: .
+    container_name: managarr
+    hostname: managarr
+    networks:
+      - mynetwork
+
+
+networks:
+  mynetwork:
+    external: true
