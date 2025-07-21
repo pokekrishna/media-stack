@@ -151,7 +151,7 @@ services:
       # - HTTPS_PROXY=http://cloudflare-warp:1080
       - HTTP_PROXY=http://privoxy:8118
       - HTTPS_PROXY=http://privoxy:8118
-      - NO_PROXY=localhost,127.0.0.1,172.20.0.0/16,10.0.0.0/8,192.168.0.0/16
+      - NO_PROXY=localhost,radarr,qbittorrent,prowlarr,127.0.0.1,172.20.0.0/16,10.0.0.0/8,192.168.0.0/16
     volumes:
       - prowlarr-config:/config
 
