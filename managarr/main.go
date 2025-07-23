@@ -23,17 +23,22 @@ func main() {
 	})
 
 	http.HandleFunc("/radarr", func(w http.ResponseWriter, r *http.Request) {
-		// http.Redirect(w, r, "http://media.local:7878", http.StatusFound)
-		http.Redirect(w, r, "http://admin:admin@media.local:7878", http.StatusFound)
+		host := r.Host
+		target := fmt.Sprintf("http://admin:admin@%s:7878", host)
+        http.Redirect(w, r, target, http.StatusFound)
 	})
 
 	http.HandleFunc("/qbit", func(w http.ResponseWriter, r *http.Request) {
 		w.Header().Set("Referrer-Policy", "no-referrer")
-		http.Redirect(w, r, "http://media.local:5080", http.StatusMovedPermanently)
+		host := r.Host
+		target := fmt.Sprintf("http://%s:5080", host)
+		http.Redirect(w, r, target, http.StatusMovedPermanently)
 	})
 
 	http.HandleFunc("/prowlarr", func(w http.ResponseWriter, r *http.Request) {
-		http.Redirect(w, r, "http://admin:admin@media.local:9696", http.StatusFound)
+		host := r.Host
+		target := fmt.Sprintf("http://admin:admin@%s:9696", host)
+		http.Redirect(w, r, target, http.StatusFound)
 	})
 
 	http.ListenAndServe(":8080", nil)

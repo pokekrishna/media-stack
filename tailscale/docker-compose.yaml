@@ -1,0 +1,42 @@
+---
+version: "3.7"
+services:
+  tailscale:
+    networks:
+      - mynetwork
+    image: tailscale/tailscale:latest
+    hostname: tailscale
+    container_name: tailscale
+    environment:
+      - TS_AUTHKEY=tskey-auth-kHrrEaYMMW11CNTRL-iwoavZddRoV1EQ3U8vo2oVnsbdXJS6Jqh
+      - TS_EXTRA_ARGS=--advertise-exit-node --advertise-routes=192.168.1.0/24,172.20.0.0/16
+      - TS_STATE_DIR=/var/lib/tailscale
+      - TS_USERSPACE=true
+    volumes:
+      - tailscale:/var/lib/tailscale
+    # devices:
+    #   - /dev/net/tun:/dev/net/tun
+    # cap_add:
+    #   - net_admin
+    restart: unless-stopped
+
+  # dnsmasq:
+  #   image: andyshinn/dnsmasq:latest
+  #   container_name: dnsmasq
+  #   hostname: dnsmasq
+  #   networks:
+  #     - mynetwork
+  #   command: [
+  #     "--address=/media.local/192.168.1.17",
+  #     "--address=/example2.local/10.10.10.2",
+  #     # "--server=8.8.8.8",
+  #     "--log-queries",
+  #     "--log-facility=-"
+  #   ]
+
+volumes:
+  tailscale:
+
+networks:
+  mynetwork:
+    external: true
