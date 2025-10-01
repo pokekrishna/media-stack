@@ -4,6 +4,7 @@ services:
   managarr:
     build: .
     container_name: managarr
+    restart: always
     hostname: managarr
     networks:
       - mynetwork

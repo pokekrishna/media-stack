@@ -18,7 +18,7 @@ services:
       - mynetwork
     ports:
       - "8118:8118"  # HTTP proxy port
-    restart: unless-stopped
+    restart: always
     depends_on:
       - tor-proxy
     volumes:

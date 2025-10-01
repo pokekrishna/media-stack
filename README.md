@@ -131,14 +131,19 @@ COMPOSE_PROFILES=vpn,recommendarr docker compose up -d  # With VPN
 - Open qBitTorrent at http://localhost:5080. Default username is `admin`. Temporary password can be collected from container log `docker logs qbittorrent`
 - Go to Tools --> Options --> WebUI --> Change password
 - Run below commands on the server
+- Update the prowlarr.py with API key and hostname (http://prowlarr:9696)
 
 ```bash
+docker cp prowlarr.py qbittorrent:/config/qBittorrent/ # Copy prowalarr plugin to qBittorrent container
 docker exec -it qbittorrent bash # Get inside qBittorrent container
 
 # Above command will get you inside qBittorrent interactive terminal, Run below command in qbt terminal
 mkdir /downloads/movies /downloads/tvshows
 chown 1000:1000 /downloads/movies /downloads/tvshows
 ```
+
+- Open qbittorrent at http://localhost:5080. go to search tab and click on "search plugins" button. --> install new plugin --> enter path "/config/qBittorrent/prowlarr.py" --> ok
+
 
 ## Configure Radarr
 

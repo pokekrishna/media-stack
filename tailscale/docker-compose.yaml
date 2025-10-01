@@ -8,8 +8,28 @@ services:
     hostname: tailscale
     container_name: tailscale
     environment:
-      - TS_AUTHKEY=tskey-auth-kHrrEaYMMW11CNTRL-iwoavZddRoV1EQ3U8vo2oVnsbdXJS6Jqh
+      - TS_AUTHKEY=tskey-auth-kTSZdxyb1C11CNTRL-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
       - TS_EXTRA_ARGS=--advertise-exit-node --advertise-routes=192.168.1.0/24,172.20.0.0/16
+      - TS_STATE_DIR=/var/lib/tailscale
+      - TS_USERSPACE=true
+    volumes:
+      - tailscale:/var/lib/tailscale
+    # devices:
+    #   - /dev/net/tun:/dev/net/tun
+    # cap_add:
+    #   - net_admin
+    restart: unless-stopped
+
+  tailscale-node:
+    profiles: ["client-mode"]
+    networks:
+      - mynetwork
+    image: tailscale/tailscale:latest
+    hostname: tailscale
+    container_name: tailscale
+    environment:
+      - TS_AUTHKEY=tskey-auth-kTSZdxyb1C11CNTRL-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+      # - TS_EXTRA_ARGS=--advertise-exit-node --advertise-routes=192.168.1.0/24,172.20.0.0/16
       - TS_STATE_DIR=/var/lib/tailscale
       - TS_USERSPACE=true
     volumes:

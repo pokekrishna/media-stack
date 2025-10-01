@@ -1,0 +1,27 @@
+---
+version: "2.1"
+services:
+  flaresolverr:
+    # DockerHub mirror flaresolverr/flaresolverr:latest
+    image: ghcr.io/flaresolverr/flaresolverr:latest
+    hostname: flaresolverr
+    container_name: flaresolverr
+    networks:
+      - mynetwork
+    environment:
+      - LOG_LEVEL=${LOG_LEVEL:-debug}
+      - LOG_HTML=${LOG_HTML:-false}
+      - CAPTCHA_SOLVER=${CAPTCHA_SOLVER:-none}
+      - TZ=Asia/Kolkata
+      - PORT=80
+      - HTTP_PROXY=http://cloudflare-warp:1080
+      - HTTPS_PROXY=http://cloudflare-warp:1080
+
+      - NO_PROXY=localhost,radarr,qbittorrent,prowlarr,flaresolverr,127.0.0.1,172.20.0.0/16,10.0.0.0/8,192.168.0.0/16
+    # ports:
+      # - "${PORT:-8191}:8191"
+    restart: unless-stopped 
+
+networks:
+  mynetwork:
+    external: true

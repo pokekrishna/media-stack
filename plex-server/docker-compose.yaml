@@ -5,7 +5,7 @@ services:
     restart: unless-stopped
     environment:
       - TZ=Asia/Calcutta
-      - PLEX_CLAIM=claim-szoTy97UPMSJYV7BUrsr # use https://www.plex.tv/claim and sign it through krishnasonyx95g@gmail.com
+      - PLEX_CLAIM=claim-xxxxxxxxxxxxxxxxxxxxx # use https://www.plex.tv/claim and sign it through your plex account
       - PLEX_UID=1000
       - PLEX_GID=1000
     network_mode: host
