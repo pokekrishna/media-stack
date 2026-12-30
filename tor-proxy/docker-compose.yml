@@ -10,6 +10,14 @@ services:
     ports:
       - "9150:9150"  # SOCKS5 proxy port
     restart: unless-stopped
+    # Override the image's built-in check, which fetches Facebook's .onion site;
+    # that site now rejects the TLS handshake, so the stock check always fails.
+    healthcheck:
+      test: ["CMD-SHELL", "curl -sf -m 30 --socks5-hostname localhost:9150 https://check.torproject.org/api/ip | grep -q '\"IsTor\":true'"]
+      interval: 5m
+      timeout: 40s
+      retries: 3
+      start_period: 90s
 
   privoxy:
     image: vimagick/privoxy:latest

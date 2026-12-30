@@ -11,7 +11,7 @@ This stack includes:
 - **Sonarr:** For TV show management
 - **Prowlarr:** A torrent indexer manager for Radarr/Sonarr
 - **qBittorrent:** Torrent client for downloading media
-- **Jellyseerr:** To manage media requests
+- **Seerr:** To manage media requests
 - **Jellyfin:** Open-source media streamer
 - **Recommendarr:** For AI-powered movie and show recommendations
 
@@ -21,10 +21,22 @@ This stack includes:
 - Docker compose version v2.33.1 or later
 - Older versions may work, but they have not been tested.
 
+## My Server setup
+`docker compose -p media-stack --profile no-vpn up -d --no-deps radarr`
+
 ## Install media stack
 
-> **⚠️ Warning for ARMv7 Users:**  
-> Jellyseerr **v2.0.x** introduces breaking changes, dropping support for the **ARMv7** container image. However, **ARM64** support remains available. You will not be able to run Jellyseerr in ARMv7 CPU.
+> **⚠️ Jellyfin v12 Upgrade Notice:**
+> This stack now ships **Jellyfin 12.1**. Upgrading from `10.11.x` is a **major upgrade** that **cannot be rolled back** without a full restore.
+>
+> **Before upgrading:**
+> - **Take a full backup** of your Jellyfin data and config directories. The release includes database changes that prevent rolling back without a full restore.
+> - **Remove third-party plugins first.** Plugins built for 10.11 will not load on 12.x and must be updated by their authors before being re-added.
+>
+> **After upgrading:**
+> - **A full library scan is required.**
+>
+> See the [Jellyfin 12.0 release notes](https://jellyfin.org/posts/jellyfin-release-12.0/) for full details.
 
 There are three ways to deploy this stack:
 
@@ -168,11 +180,11 @@ Sonarr can also be configured in similar way.
 - When you access the jellyfin for first time using browser, A guided configuration will guide you to configure jellyfin. Just follow the guide.
 - Add media library folder and choose /data/movies/
 
-## Configure Jellyseerr
+## Configure Seerr
 
 - Open Jellyfin at http://localhost:5055
-- When you access the jellyseerr for first time using browser, A guided configuration will guide you to configure jellyseerr. Just follow the guide and provide the required details about sonarr and Radarr.
-- Follow the Overseerr document (Jellyseerr is fork of overseerr) for detailed setup - https://docs.overseerr.dev/ 
+- When you access the seerr for first time using browser, A guided configuration will guide you to configure seerr. Just follow the guide and provide the required details about sonarr and Radarr.
+- Follow the Seerr document for detailed setup - https://docs.seerr.dev/
 
 ## Configure Prowlarr
 
@@ -325,9 +337,9 @@ location /qbt/ {
     }
 ```
 
-## Jellyseerr Nginx proxy
+## Seerr Nginx proxy
 
-**Currently Jellyseerr/Overseerr doesnot officially support the subfolder/path reverse proxy. They have a workaround documented here without an official support. Find it [here](https://docs.overseerr.dev/extending-overseerr/reverse-proxy)**
+**Currently Seerr doesnot officially support the subfolder/path reverse proxy. They have a workaround documented here without an official support. Find it [here](https://docs.seerr.dev/extending-seerr/reverse-proxy)**
 
 ```
 location / {
@@ -348,6 +360,9 @@ location / {
 
 - Restart containers
 
+## Star History
+
+[![Star History Chart](https://api.star-history.com/chart?repos=navilg/media-stack&type=date&legend=top-left)](https://www.star-history.com/?repos=navilg%2Fmedia-stack&type=date&legend=top-left)
 
 ## Disclaimer  
 

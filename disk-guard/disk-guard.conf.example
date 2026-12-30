@@ -1,0 +1,7 @@
+# Copy to disk-guard.conf. Values here override the script defaults.
+MOUNT=/srv/share
+STOP_AT=85
+RESUME_AT=83
+QBIT=http://127.0.0.1:5080
+# Optional push notification (ntfy). Leave empty to only log + tag in qBittorrent.
+NTFY_URL=

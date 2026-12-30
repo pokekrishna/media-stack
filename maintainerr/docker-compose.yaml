@@ -1,0 +1,29 @@
+services:
+  maintainerr:
+    image: ghcr.io/maintainerr/maintainerr:3.36.0
+    container_name: maintainerr
+    user: 1000:1000
+    volumes:
+      - maintainerr-data:/opt/data
+    environment:
+      - TZ=Asia/Kolkata
+      - TELEMETRY=off
+    ports:
+      - 6246:6246
+    networks:
+      - mynetwork
+    mem_limit: 512m
+    restart: unless-stopped
+    healthcheck:
+      test: ['CMD', '/opt/app/healthcheck.sh']
+      interval: 30s
+      timeout: 5s
+      start_period: 40s
+      retries: 3
+
+volumes:
+  maintainerr-data:
+
+networks:
+  mynetwork:
+    external: true
